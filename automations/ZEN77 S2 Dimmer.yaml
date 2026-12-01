@@ -149,8 +149,7 @@ trigger:
 
 action:
   - variables:
-      #button_id: '{{ trigger.event.data.property_key_name }}'
-      scene_id: "{{ trigger.event.data.label if ('event' in trigger and 'label' in trigger.event.data) }}"
+      scene_id: "{{ trigger.event.data.property_key_name if ('event' in trigger and 'property_key_name' in trigger.event.data) }}"
       event_action: "{{ trigger.event.data.value if ('event' in trigger and 'value' in trigger.event.data) }}"
       is_loop_button_1_hold: !input loop_button_1_hold
       is_loop_button_2_hold: !input loop_button_2_hold
@@ -184,7 +183,7 @@ action:
                 data: { parameter: "{{ const_local_control_param }}", value: "{{ local_control }}" }
 
       # button press event
-      - conditions: "{{ scene_id == 'Scene 001' }}"
+      - conditions: "{{ scene_id == '001' }}"
         sequence:
           - choose:
               - { conditions: "{{ event_action == 'KeyPressed' }}",   sequence: !input button_1_1x }
@@ -204,7 +203,7 @@ action:
                         - condition: template
                           value_template: "{{ not is_loop_button_1_hold }}"
               - { conditions: "{{ event_action == 'KeyReleased' }}",  sequence: !input button_1_release }
-      - conditions: "{{ scene_id == 'Scene 002' }}"
+      - conditions: "{{ scene_id == '002' }}"
         sequence:
           - choose:
               - { conditions: "{{ event_action == 'KeyPressed' }}",   sequence: !input button_2_1x }
