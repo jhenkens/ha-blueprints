@@ -1343,6 +1343,17 @@ action:
             then:
               - *send_notification
 
+      - alias: Snapshot Marketplace integration updates
+        variables:
+          marketplace_integration_updates: >-
+            {% set ns = namespace(r=[]) %}
+            {% for e in updates_pending
+               if e in integration_entities('marketplace')
+               and '/api/brands/integration/' in (state_attr(e, 'entity_picture') | string) %}
+              {% set ns.r = ns.r + [e] %}
+            {% endfor %}
+            {{ ns.r }}
+
       - alias: Set ON helper flag
         if:
           - '{{ input_update_process_started_entity | default([]) | count > 0 }}'
@@ -1680,12 +1691,15 @@ action:
           - alias: Get pending restart items
             variables:
               pending_restart_items: |
-                {{ states.update
+                {% set legacy = states.update
                   | selectattr('attributes.release_summary', 'defined')
                   | selectattr('attributes.release_summary', 'search', "<ha-alert alert-type='error'>")
-                  | map(attribute='name')
-                  | list
-                }}
+                  | map(attribute='name') | list %}
+                {% set mp = (marketplace_integration_updates | default([]))
+                  | select('is_state', 'off')
+                  | reject('in', failed_updates | default([]))
+                  | map('state_attr', 'friendly_name') | list %}
+                {{ (legacy + mp) | unique | list }}
               pending_restart_items_count: '{{ pending_restart_items | count | int(0) }}'
           - alias: Check nothing needs restart
             if: '{{ pending_restart_items_count < 1 }}'
