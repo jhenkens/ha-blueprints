@@ -9,7 +9,7 @@ blueprint:
 
     Originally: https://raw.githubusercontent.com/rwalker777/Zen32-HA-Blueprint/refs/heads/main/ZEN32-control-track.yaml
 
-    **Version**: 2026.12.0
+    **Version**: 2026.12.1
   domain: automation
   homeassistant:
     min_version: 2026.8.0
@@ -34,6 +34,14 @@ blueprint:
                   manufacturer: Zooz
                   model: ZEN35
               multiple: false
+        enable_auto_configuration:
+          name: Enable automatic device configuration
+          description: >
+            Automatically configure device parameters when automation is reloaded (scene control,
+            local programming, LED flash on setting change, local control, and parameters 1, 19 and 20).
+          default: true
+          selector:
+            boolean:
         p19_relay_control:
           name: Parameter 19 - Enable or Disable relay control
           description: Disable for smart bulb mode or if there is no load attached to the relay or you want the button to be scene only
@@ -106,12 +114,26 @@ blueprint:
               options:
                 - label: No change
                   value: "99"
-                - label: Low
-                  value: "2"
-                - label: Medium
-                  value: "1"
-                - label: Bright
-                  value: "0"
+                - label: "10%"
+                  value: "10"
+                - label: "20%"
+                  value: "20"
+                - label: "30%"
+                  value: "30"
+                - label: "40%"
+                  value: "40"
+                - label: "50%"
+                  value: "50"
+                - label: "60%"
+                  value: "60"
+                - label: "70%"
+                  value: "70"
+                - label: "80%"
+                  value: "80"
+                - label: "90%"
+                  value: "90"
+                - label: "100%"
+                  value: "100"
         night_led_color:
           name: Night time color setting.
           description: Override color of LEDs between schedule times or when the Night Entity is active.
@@ -241,17 +263,31 @@ blueprint:
         off_brightness0:
           name: Brightness when button 1 entity is off
           description: LED brightness when entity is off.
-          default: "1"
+          default: "50"
           selector: &brightness_set_selector
             select:
               mode: dropdown
               options:
-                - label: Low
-                  value: "2"
-                - label: Medium
-                  value: "1"
-                - label: Bright
-                  value: "0"
+                - label: "10%"
+                  value: "10"
+                - label: "20%"
+                  value: "20"
+                - label: "30%"
+                  value: "30"
+                - label: "40%"
+                  value: "40"
+                - label: "50%"
+                  value: "50"
+                - label: "60%"
+                  value: "60"
+                - label: "70%"
+                  value: "70"
+                - label: "80%"
+                  value: "80"
+                - label: "90%"
+                  value: "90"
+                - label: "100%"
+                  value: "100"
         on_state0:
           name: On behavior for button 1
           description: Led state when target is on, opened, armed or unlocked
@@ -265,7 +301,7 @@ blueprint:
         on_brightness0:
           name: Brightness when button 1 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         unavail_state0:
           name: Unavailable State for button 1
@@ -280,8 +316,16 @@ blueprint:
         unavail_brightness0:
           name: Unavailable brightness for button 1
           description: LED brightness when entity is unavailable
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
+        brightness_template0:
+          name: Brightness template for button 1
+          description: >
+            Optional. Overrides every brightness setting for this button, including the night time one.
+            Return a percentage from 10 to 100 (rounded to the nearest 10). If empty or anything else is returned, the settings above apply.
+          default: ""
+          selector:
+            template:
     button0_multipress:
       name: Big button Multipress
       collapsed: true
@@ -356,7 +400,7 @@ blueprint:
         off_brightness1:
           name: Brightness when button 2 entity is off
           description: LED brightness when entity is off.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         on_state1:
           name: On behavior for button 2
@@ -371,7 +415,7 @@ blueprint:
         on_brightness1:
           name: Brightness when button 2 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         unavail_state1:
           name: Unavailable State for button 2
@@ -386,8 +430,16 @@ blueprint:
         unavail_brightness1:
           name: Unavailable brightness for button 2
           description: LED brightness when entity is unavailable
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
+        brightness_template1:
+          name: Brightness template for button 2
+          description: >
+            Optional. Overrides every brightness setting for this button, including the night time one.
+            Return a percentage from 10 to 100 (rounded to the nearest 10). If empty or anything else is returned, the settings above apply.
+          default: ""
+          selector:
+            template:
     button2_multipress:
       name: Button 2 Multipress - Top left button
       collapsed: true
@@ -462,7 +514,7 @@ blueprint:
         off_brightness2:
           name: Brightness when button 3 entity is off
           description: LED brightness when entity is off.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         on_state2:
           name: On behavior for button 3
@@ -477,7 +529,7 @@ blueprint:
         on_brightness2:
           name: Brightness when button 3 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         unavail_state2:
           name: Unavailable State for button 3
@@ -492,8 +544,16 @@ blueprint:
         unavail_brightness2:
           name: Unavailable brightness for button 3
           description: LED brightness when entity is unavailable
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
+        brightness_template2:
+          name: Brightness template for button 3
+          description: >
+            Optional. Overrides every brightness setting for this button, including the night time one.
+            Return a percentage from 10 to 100 (rounded to the nearest 10). If empty or anything else is returned, the settings above apply.
+          default: ""
+          selector:
+            template:
     button3_multipress:
       name: Button 3 Multipress - Top right button
       collapsed: true
@@ -568,7 +628,7 @@ blueprint:
         off_brightness3:
           name: Brightness when button 4 entity is off
           description: LED brightness when entity is off.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         on_state3:
           name: On behavior for button 4
@@ -583,7 +643,7 @@ blueprint:
         on_brightness3:
           name: Brightness when button 4 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         unavail_state3:
           name: Unavailable State for button 4
@@ -598,8 +658,16 @@ blueprint:
         unavail_brightness3:
           name: Brightness when button 4 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
+        brightness_template3:
+          name: Brightness template for button 4
+          description: >
+            Optional. Overrides every brightness setting for this button, including the night time one.
+            Return a percentage from 10 to 100 (rounded to the nearest 10). If empty or anything else is returned, the settings above apply.
+          default: ""
+          selector:
+            template:
     button4_multipress:
       name: Button 4 Multipress - Bottom left button
       collapsed: true
@@ -674,7 +742,7 @@ blueprint:
         off_brightness4:
           name: Brightness when button 5 entity is off
           description: LED brightness when entity is off.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         on_state4:
           name: On behavior for button 5
@@ -689,7 +757,7 @@ blueprint:
         on_brightness4:
           name: Brightness when button 5 entity is on
           description: LED brightness when entity is on.
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
         unavail_state4:
           name: Unavailable State for button 5
@@ -704,8 +772,16 @@ blueprint:
         unavail_brightness4:
           name: Unavailable brightness for button 5
           description: LED brightness when entity is unavailable
-          default: "1"
+          default: "50"
           selector: *brightness_set_selector
+        brightness_template4:
+          name: Brightness template for button 5
+          description: >
+            Optional. Overrides every brightness setting for this button, including the night time one.
+            Return a percentage from 10 to 100 (rounded to the nearest 10). If empty or anything else is returned, the settings above apply.
+          default: ""
+          selector:
+            template:
     button5_multipress:
       name: Button 5 Multipress - Bottom right button
       collapsed: true
@@ -818,6 +894,7 @@ variables:
   # is dead; before the integration loads at boot the entities are absent from the state machine.
   zwave_ready: &zwave_ready_tpl >-
     {{ expand(device_entities(controller_id)) | rejectattr('state', 'in', ['unavailable', 'unknown']) | list | count > 0 and config_entry_attr(config_entry_id(device_entities(controller_id) | first), 'state') == 'loaded' }}
+  enable_auto_configuration: !input "enable_auto_configuration"
   input_p19: !input "p19_relay_control"
   input_p20: !input "p20_relay_led_report"
 
@@ -830,8 +907,12 @@ variables:
   color_offset: 6
   brightness_offset: 11
 
-  # "Disable LED flash on setting change" is numbered differently on each model.
-  led_flash_param: "{{ 38 if 'ZEN35' in (device_attr(controller_id, 'model') or '') else 23 }}"
+  # --- Device Configuration Parameters (numbered differently on each model) ---
+  is_zen35: "{{ 'ZEN35' in (device_attr(controller_id, 'model') or '') }}"
+  led_flash_param: "{{ 38 if is_zen35 else 23 }}"
+  local_programming_param: "{{ 34 if is_zen35 else 22 }}"
+  scene_control_param: "{{ 36 if is_zen35 else 24 }}"
+  scene_control_enable: "{{ 1 if is_zen35 else 0 }}" # ZEN32 values are inverted
 
   # --- Night Mode Inputs ---
   night_led_brightness: !input "night_led_brightness"
@@ -1209,6 +1290,14 @@ action:
         #   - 'parameter': Dict with the exact Z-Wave parameter numbers.
         # ===================================================================
         - variables: &fn_calc_led_vars
+            # User templates, rendered here so they are current each time an LED is painted.
+            # They can use 'current', 'target_state' and 'in_nighttime'.
+            brightness_overrides:
+              - !input "brightness_template0"
+              - !input "brightness_template1"
+              - !input "brightness_template2"
+              - !input "brightness_template3"
+              - !input "brightness_template4"
             condition: >
               {% set color_map = {'white': '0', 'blue': '1', 'green': '2', 'red': '3', 'magenta': '4', 'yellow': '5', 'cyan': '6'} %}
               {% if current.use_sensor_value_as_color %}
@@ -1281,7 +1370,18 @@ action:
                   - service: zwave_js.set_config_parameter
                     data:
                       parameter: "{{ parameter.brightness }}"
-                      value: "{{ condition.brightness if not (night_led_brightness != '99' and in_nighttime and schedule_set) else night_led_brightness }}"
+                      # Logic: A valid result from the button's brightness template wins. Otherwise use
+                      # the night time override if active, else the normal state brightness.
+                      # Settings are percentages. The device takes 1-10, for 10% to 100%.
+                      value: >
+                        {% set raw = brightness_overrides[current.button_id | int] %}
+                        {% set raw = (raw if raw is not none else '') | string | lower | replace('%', '') | trim %}
+                        {% set percent = raw | float(0) %}
+                        {% if not 10 <= percent <= 100 %}
+                          {% set night = night_led_brightness != '99' and in_nighttime and schedule_set %}
+                          {% set percent = (night_led_brightness if night else condition.brightness) | float %}
+                        {% endif %}
+                        {{ ((percent + 5) // 10) | int }}
                     target: { device_id: "{{ controller_id }}" }
 
     # ---------------------------------------------------------------------
@@ -1370,36 +1470,54 @@ action:
     - conditions: "{{ trigger.id == 'AutomationUpdate' and zwave_ready }}"
       alias: "AutomationUpdateAction"
       sequence:
-        # First, so the writes that follow don't flash the LEDs.
-        - service: zwave_js.set_config_parameter
-          continue_on_error: true # avoid failure for older firmware
-          data:
-            parameter: "{{ led_flash_param }}"
-            value: "1"
-          target:
-            device_id: "{{ controller_id }}"
         - if:
             - condition: template
-              value_template: "{{ inputs[0].track_relay != '99' }}"
+              value_template: "{{ enable_auto_configuration }}"
           then:
+            # First, so the writes that follow don't flash the LEDs.
             - service: zwave_js.set_config_parameter
+              continue_on_error: true # avoid failure for older firmware
               data:
-                parameter: "1"
-                value: "{{ inputs[0].track_relay }}"
+                parameter: "{{ led_flash_param }}"
+                value: "1"
               target:
                 device_id: "{{ controller_id }}"
-        - service: zwave_js.set_config_parameter
-          data:
-            parameter: "19"
-            value: "{{ input_p19 }}"
-          target:
-            device_id: "{{ controller_id }}"
-        - service: zwave_js.set_config_parameter
-          data:
-            parameter: "20"
-            value: "{{ input_p20 }}"
-          target:
-            device_id: "{{ controller_id }}"
+            - service: zwave_js.set_config_parameter
+              data:
+                parameter: "{{ scene_control_param }}"
+                value: "{{ scene_control_enable }}"
+              target:
+                device_id: "{{ controller_id }}"
+            # Allows 3-press actions.
+            - service: zwave_js.set_config_parameter
+              continue_on_error: true # avoid failure for older firmware
+              data:
+                parameter: "{{ local_programming_param }}"
+                value: "1"
+              target:
+                device_id: "{{ controller_id }}"
+            - if:
+                - condition: template
+                  value_template: "{{ inputs[0].track_relay != '99' }}"
+              then:
+                - service: zwave_js.set_config_parameter
+                  data:
+                    parameter: "1"
+                    value: "{{ inputs[0].track_relay }}"
+                  target:
+                    device_id: "{{ controller_id }}"
+            - service: zwave_js.set_config_parameter
+              data:
+                parameter: "19"
+                value: "{{ input_p19 }}"
+              target:
+                device_id: "{{ controller_id }}"
+            - service: zwave_js.set_config_parameter
+              data:
+                parameter: "20"
+                value: "{{ input_p20 }}"
+              target:
+                device_id: "{{ controller_id }}"
 
         # Call the untracked LEDs function to turn them off immediately on save
         - if:
