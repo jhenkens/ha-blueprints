@@ -16,7 +16,9 @@ blueprint:
 
       * Enables scene control (parameter 13)
 
-      * Disables paddle programming mode (parameter 17, only on firmware 10.0+).
+      * Disables paddle programming mode (parameter 26, only on firmware 10.0+).
+
+      * Disables 'LED flash on setting change' (parameter 32, ignored on firmware without it).
 
   input:
     device_id:
@@ -135,6 +137,8 @@ variables:
   const_local_control_param: 15
   const_local_programming_param: 26
   const_local_programming_disable: 1
+  const_led_settings_param: 32
+  const_led_settings_disable: 1
 
 trigger:
   - platform: event
@@ -160,6 +164,12 @@ action:
       - conditions: "{{ enable_auto_configuration and ('event' in trigger) and trigger.event.event_type == 'automation_reloaded' }}"
         sequence:
         
+          - alias: "zwavejs: Don't flash indicators on setting change"
+            service: zwave_js.set_config_parameter
+            continue_on_error: true # avoid failure for older firmware
+            target: { device_id: "{{ device_id }}" }
+            data: { parameter: "{{ const_led_settings_param }}", value: "{{ const_led_settings_disable }}" }
+
           # enable scene control
           - alias: "zwavejs: Enable scene control"
             service: zwave_js.set_config_parameter

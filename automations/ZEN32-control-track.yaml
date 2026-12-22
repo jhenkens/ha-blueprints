@@ -9,7 +9,7 @@ blueprint:
 
     Originally: https://raw.githubusercontent.com/rwalker777/Zen32-HA-Blueprint/refs/heads/main/ZEN32-control-track.yaml
 
-    **Version**: 2026.9.0
+    **Version**: 2026.12.0
   domain: automation
   homeassistant:
     min_version: 2026.8.0
@@ -830,6 +830,9 @@ variables:
   color_offset: 6
   brightness_offset: 11
 
+  # "Disable LED flash on setting change" is numbered differently on each model.
+  led_flash_param: "{{ 38 if 'ZEN35' in (device_attr(controller_id, 'model') or '') else 23 }}"
+
   # --- Night Mode Inputs ---
   night_led_brightness: !input "night_led_brightness"
   night_led_color: !input "night_led_color"
@@ -1367,6 +1370,14 @@ action:
     - conditions: "{{ trigger.id == 'AutomationUpdate' and zwave_ready }}"
       alias: "AutomationUpdateAction"
       sequence:
+        # First, so the writes that follow don't flash the LEDs.
+        - service: zwave_js.set_config_parameter
+          continue_on_error: true # avoid failure for older firmware
+          data:
+            parameter: "{{ led_flash_param }}"
+            value: "1"
+          target:
+            device_id: "{{ controller_id }}"
         - if:
             - condition: template
               value_template: "{{ inputs[0].track_relay != '99' }}"
